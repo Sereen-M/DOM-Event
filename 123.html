@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="title" style="display: inline-block; padding: 10px;">Hello World!</h1>
+    <br>
+    <select id="choose">
+        <option value="jordan">Jordan</option>
+        <option value="palestine">Palestine</option>
+    </select>
+    <br>
+    <img id="jor_img" src="./img/jordan.png" alt="jordan-flag"  style="display: none; width: 300px;">
+    <img id="pal_img" src="./img/palestine.png" alt="palestine-flag"  style="display: none; width: 300px;">
+    <br>
+    <label>Password (min 6 characters)</label>
+    <input id="pass" type="password"><span id="msg" style="color: red;"></span>
+    <br>
+    <br>
+    <label>Repeat Password</label>
+    <input id="rep_pass" type="password"><span id="match_msg" style="color: red;"></span>
+    <button id="submit_btn" style="display: none;">Submit</button>
+   
+    <script>
+        const title=document.getElementById("title");
+        title.onmouseover=function(){
+            title.style.backgroundColor="yellow";
+            title.style.fontWeight="bold";
+            title.style.border="2px solid black";
+        }
+
+        const choose=document.getElementById("choose");
+        const jorimg=document.getElementById("jor_img");
+        const palimg=document.getElementById("pal_img");
+
+        choose.onchange=function(){
+            if(choose.value === "jordan"){
+                jorimg.style.display="block";
+                palimg.style.display="none";
+            }
+            else{
+                jorimg.style.display="none";
+                palimg.style.display="block"; 
+            }
+        }
+
+        const password=document.getElementById("pass");
+        const massege=document.getElementById("msg");
+        const repeatpass=document.getElementById("rep_pass");
+        const dontmatch=document.getElementById("match_msg");
+        const submitBtn = document.getElementById("submit_btn");
+
+        password.oninput=function(){
+            if(password.value.length<6){
+                massege.innerHTML="Too short";
+            }
+            else{
+                massege.innerHTML="";
+            }
+        }
+
+        repeatpass.oninput=function(){
+            if(password.value !== repeatpass.value){
+                dontmatch.innerHTML="the two passwords don't match";
+                submitBtn.style.display = "none";
+            }
+            else{
+                dontmatch.innerHTML="";
+                
+                if (password.value === repeatpass.value) {
+                    submitBtn.style.display = "block";
+                } else {
+                    submitBtn.style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

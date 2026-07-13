@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<title>Document</title>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            direction: ltr;
+            padding: 20px;
+        }
+
+        details {
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            width: 450px;
+            background-color: #fff;
+        }
+
+        summary {
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+        .toggle-btn {
+            color: purple;
+            text-decoration: underline;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .content {
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <details>
+        <summary>
+            What is lorem ipsum?
+            <span class="toggle-btn">Show</span>
+        </summary>
+        <div class="content">
+            It is a long established fact that a reader will be distracted by the readable content of a page when
+            looking at its layout.
+        </div>
+    </details>
+    <details open>
+        <summary>
+            Why do we use it?
+            <span class="toggle-btn">Hide</span>
+        </summary>
+        <div class="content">
+            It is a long established fact that a reader will be distracted by the readable content of a page when
+            looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of
+            letters, as opposed to using 'Content here, content here', making it look like readable English. Many
+            desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a
+            search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved
+            over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
+        </div>
+    </details>
+    <details>
+        <summary>
+            Where does it come from?
+            <span class="toggle-btn">Show</span>
+        </summary>
+        <div class="content">
+            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical
+            Latin literature from 45 BC, making it over 2000 years old.
+        </div>
+    </details>
+
+    <script>
+        const allDetails = document.querySelectorAll('details');
+        allDetails.forEach(function (info) {
+            info.ontoggle = function () {
+                const btn = this.querySelector('.toggle-btn');
+                if (this.open) {
+                    btn.textContent = "Hide";
+                } else {
+                    btn.textContent = "Show";
+                }
+            };
+        });
+
+    </script>
+
+</body>
+
+</html>

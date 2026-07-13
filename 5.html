@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <select id="fontType">
+        <option value="Arial">Arial</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Times New Roman">Times New Roman</option>
+    </select>
+    <select id="fontSize">
+        <option value="12">12</option>
+        <option value="16">16</option>
+        <option value="24">24</option>
+    </select>
+    <label>Italic</label><input id="italic" type="checkbox">
+    <label>Bold</label><input id="bold" type="checkbox">
+    <label>Underline</label><input id="underline" type="checkbox">
+    <br>
+    <br>
+    <textarea id="textBox" cols="50" rows="8">the first thing you choose it ?</textarea>
+    <script>
+        const type = document.getElementById("fontType");
+        const size = document.getElementById("fontSize");
+        const italic = document.getElementById("italic");
+        const bold = document.getElementById("bold");
+        const underline = document.getElementById("underline");
+        const textBox = document.getElementById('textBox');
+
+        type.onchange = function () {
+            if (type.value === "Arial") {
+                textBox.style.fontFamily = "arial";
+            }
+            else if (type.value === "Courier New") {
+                textBox.style.fontFamily = "Courier New";
+            } else if (type.value === "Times New Roman") {
+                textBox.style.fontFamily = "Times New Roman";
+            }
+        }
+
+        size.onchange = function () {
+            if (size.value === "12") {
+                textBox.style.fontSize = "12px";
+            } else if (size.value === "16") {
+                textBox.style.fontSize = "16px";
+            } else if (size.value === "24") {
+                textBox.style.fontSize = "24px";
+            }
+        }
+        italic.onchange =function() {
+            if (italic.checked === true) {
+                textBox.style.fontStyle = "italic";
+            } else {
+                textBox.style.fontStyle = "normal";
+            }
+        }
+       bold.onchange =function(){
+      if(bold.checked === true){
+        textBox.style.fontWeight="bold";
+      } else{
+        textBox.style.fontWeight = "normal";
+      }
+       }
+       underline.onchange =function(){
+        if(underline.checked === true){
+            textBox.style.textDecoration="underline";
+        } else{
+            textBox.style.textDecoration = "normal";
+        }
+       }
+
+    </script>
+</body>
+
+</html>

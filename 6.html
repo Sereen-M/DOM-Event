@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="box" style="width: 200px; height: 200px; background-color: blue;"></div>
+
+    <script>
+        const box = document.getElementById("box");
+        let timer1, timer2;
+        box.onmouseover = function () {
+            timer1 = setTimeout(function () {
+                box.style.backgroundColor = "red";
+                timer2 = setTimeout(function () {
+                    box.style.backgroundColor = "green";
+                }, 2000);
+            });
+        };
+        box.onmouseout = function () {
+            clearTimeout(timer1);
+            clearTimeout(timer2);
+            box.style.backgroundColor = "blue";
+        };
+    </script>
+    
+</body>
+
+</html>
